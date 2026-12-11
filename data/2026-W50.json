@@ -1,0 +1,118 @@
+{
+  "week": "2026-W50",
+  "sample": true,
+  "label": { "en": "Week 50 · Dec 08–14, 2026", "zh": "第 50 周 · 2026 年 12 月 8–14 日" },
+  "summary": {
+    "en": "Sample weekly digest. Official release notes lead the week; community and benchmark signals are cross-checked, and unverified claims stay in the holding area.",
+    "zh": "示例周报。本周以官方 Release Note 为主，社区与评测信号交叉验证，未证实传闻留在待核实区。"
+  },
+  "items": [
+    {
+      "id": "a1", "lane": 1, "tier": "T1", "source": "OpenAI Changelog", "date": "2026-12-08",
+      "url": "https://platform.openai.com/docs/changelog", "tags": ["API", "Structured Outputs"],
+      "title": { "en": "API changelog: stricter structured outputs and context window adjustment", "zh": "API 更新日志：结构化输出严格模式与上下文窗口调整" },
+      "summary": { "en": "API Reference and Changelog clarify JSON schema constraints and unsupported fields.", "zh": "API Reference 与 Changelog 明确 JSON schema 约束与不支持字段。" },
+      "pm": { "en": "Re-check schema compatibility and retry policy if the product depends on structured outputs.", "zh": "若产品依赖结构化输出，需重新核对 schema 兼容性与失败重试策略。" },
+      "limits": { "en": "Docs state: strict mode does not support some recursive schemas; concurrency limits unchanged.", "zh": "文档写明：严格模式不支持部分递归 schema；并发限制未变。" },
+      "pit": { "en": "Docs write the limits", "zh": "文档才写限制" }
+    },
+    {
+      "id": "a2", "lane": 1, "tier": "T1", "source": "Anthropic Claude Docs", "date": "2026-12-09",
+      "url": "https://docs.anthropic.com/en/docs", "tags": ["Agent", "Rate Limits"],
+      "title": { "en": "Claude docs update tool-use concurrency and throttling guidance", "zh": "Claude 文档更新工具调用并发与限流说明" },
+      "summary": { "en": "Developer docs add tool-call failure rates and long-context stability notes.", "zh": "开发者文档新增工具调用失败率与长上下文稳定性说明。" },
+      "pm": { "en": "Affects concurrency design and fallback strategy for agent tool chains.", "zh": "影响 Agent 工具链的并发设计与降级方案。" },
+      "limits": { "en": "Hidden limit: tool-call failure rate rises with long context.", "zh": "隐性限制：长上下文下工具调用失败率上升。" },
+      "pit": { "en": "Hidden limits decide outcomes", "zh": "隐性限制是成败关键" }
+    },
+    {
+      "id": "a3", "lane": 1, "tier": "T1", "source": "Google AI Dev / Vertex AI", "date": "2026-12-07",
+      "url": "https://cloud.google.com/vertex-ai/docs/release-notes", "tags": ["Multimodal", "Pricing"],
+      "title": { "en": "Vertex AI release notes: multimodal input spec changes", "zh": "Vertex AI 更新说明：多模态输入规格调整" },
+      "summary": { "en": "Release notes adjust image/audio input dimensions and rate caps.", "zh": "Release Note 调整图像/音频输入尺寸与速率上限。" },
+      "pm": { "en": "Load-test against the new spec before shipping multimodal features.", "zh": "多模态功能上线前需按新规格压测。" },
+      "limits": { "en": "Output rate cap lowered.", "zh": "输出速率上限下调。" },
+      "pit": { "en": "", "zh": "" }
+    },
+    {
+      "id": "b1", "lane": 2, "tier": "T2", "source": "Hugging Face Model Card", "date": "2026-12-08",
+      "url": "https://huggingface.co/papers", "tags": ["Open Source", "Private Deploy"],
+      "title": { "en": "New open model card: capability, bias, and hardware requirements", "zh": "新开源模型 Model Card：能力、偏见与硬件要求" },
+      "summary": { "en": "Space demo is usable immediately; discussion threads surface deployment pain points.", "zh": "社区 Space Demo 可直接上手，讨论区有落地痛点反馈。" },
+      "pm": { "en": "Candidate for private deployment; check hardware requirements before evaluation.", "zh": "可作为私有化部署候选，先看硬件要求再评估。" },
+      "limits": { "en": "Community reports: long-context stability not yet validated.", "zh": "社区反馈：长上下文稳定性未验证。" },
+      "pit": { "en": "Research prototype vs shippable API", "zh": "研究原型 vs 可商用 API" }
+    },
+    {
+      "id": "b2", "lane": 2, "tier": "T2", "source": "r/LocalLLaMA", "date": "2026-12-10",
+      "url": "https://www.reddit.com/r/LocalLLaMA/", "tags": ["Cost", "Local Deploy"],
+      "title": { "en": "Local deployment field tests: inference cost and hardware bottlenecks", "zh": "本地部署实测：推理成本与硬件瓶颈" },
+      "summary": { "en": "Multiple hands-on comparisons of quantized throughput and VRAM usage.", "zh": "多篇实测对比量化后的吞吐与显存占用。" },
+      "pm": { "en": "Decides whether strong-but-expensive capability is actually shippable.", "zh": "判断「能力够但成本太高」是否可落地。" },
+      "limits": { "en": "High latency; does not hold at production scale.", "zh": "延迟高，规模化上线不成立。" },
+      "pit": { "en": "Capability is not cost", "zh": "技术能力 ≠ 成本可行" }
+    },
+    {
+      "id": "b3", "lane": 2, "tier": "T2", "source": "GitHub Trending / Awesome", "date": "2026-12-06",
+      "url": "https://github.com/trending", "tags": ["Agent", "Ecosystem"],
+      "title": { "en": "New agent tooling frameworks enter GitHub Trending", "zh": "Agent 工具链新框架进入 Trending" },
+      "summary": { "en": "Awesome-agent style lists pick up three new frameworks.", "zh": "awesome-agent 类清单更新，出现 3 个新框架。" },
+      "pm": { "en": "Scan the ecosystem quickly; do not select a stack from trending alone.", "zh": "快速扫生态，不直接选型。" },
+      "limits": { "en": "", "zh": "" },
+      "pit": { "en": "", "zh": "" }
+    },
+    {
+      "id": "c1", "lane": 3, "tier": "T2", "source": "LMSYS Chatbot Arena", "date": "2026-12-09",
+      "url": "https://lmarena.ai/", "tags": ["Evaluation", "Pitfalls"],
+      "title": { "en": "Blind-test ranking shifts in general conversation ability", "zh": "盲测排名变化：通用对话能力横向对比" },
+      "summary": { "en": "Real user votes, not vendor-reported numbers.", "zh": "真实用户打分，非厂商自报。" },
+      "pm": { "en": "Reference only; always test against your own business prompts.", "zh": "只作参考，需在自己业务 prompt 下实测。" },
+      "limits": { "en": "Benchmark scores are not product-ready capability.", "zh": "Benchmark 分数 ≠ 真实产品可用能力。" },
+      "pit": { "en": "Benchmarks are reference only", "zh": "Bench 分数只能参考" }
+    },
+    {
+      "id": "c2", "lane": 3, "tier": "T2", "source": "Artificial Analysis", "date": "2026-12-07",
+      "url": "https://artificialanalysis.ai/", "tags": ["Cost", "Latency"],
+      "title": { "en": "Independent field test: the latency / cost / quality triangle", "zh": "独立实测：延迟 / 成本 / 质量三角" },
+      "summary": { "en": "Real-world evaluation that maps to product decisions.", "zh": "真实场景评测，贴近产品决策。" },
+      "pm": { "en": "Feeds the cost and latency fields of the capability boundary sheet.", "zh": "可直接进能力边界清单的「成本 / 延迟」字段。" },
+      "limits": { "en": "", "zh": "" },
+      "pit": { "en": "", "zh": "" }
+    },
+    {
+      "id": "d1", "lane": 4, "tier": "T2", "source": "Papers With Code", "date": "2026-12-08",
+      "url": "https://paperswithcode.com/", "tags": ["Paper"],
+      "title": { "en": "Agent paper: abstract + conclusion + limitations only", "zh": "某 Agent 论文：只读 Abstract + Conclusion + Limitations" },
+      "summary": { "en": "Read the limitations and metrics, skip the math.", "zh": "只读局限性与指标，跳过公式。" },
+      "pm": { "en": "Use for feasibility boundaries, not as a daily channel.", "zh": "判断技术可行性边界，不作日常主渠道。" },
+      "limits": { "en": "Preprint, not peer reviewed.", "zh": "预印本未同行评审。" },
+      "pit": { "en": "arXiv is noisy", "zh": "arXiv 水分高" }
+    },
+    {
+      "id": "e1", "lane": 5, "tier": "T2", "source": "The Batch", "date": "2026-12-10",
+      "url": "https://www.deeplearning.ai/the-batch/", "tags": ["Newsletter"],
+      "title": { "en": "Weekly headline scan: what happened this week", "zh": "周刊标题速扫：本周行业大事" },
+      "summary": { "en": "Five to ten minutes on headlines, then trace back to primary sources.", "zh": "5–10 分钟扫标题，感兴趣再溯源回官方原文。" },
+      "pm": { "en": "Situational awareness only; never use media conclusions as product decisions.", "zh": "只作全局感知，不拿媒体结论做决策。" },
+      "limits": { "en": "Media amplifies hype.", "zh": "媒体容易放大炒作。" },
+      "pit": { "en": "Marketing copy is not usable capability", "zh": "营销稿 ≠ 产品可用能力" }
+    },
+    {
+      "id": "e2", "lane": 5, "tier": "Unverified", "source": "X feed (unconfirmed)", "date": "2026-12-11",
+      "url": "https://x.com/", "tags": ["Rumor"],
+      "title": { "en": "Rumor: a vendor is testing a new capability internally", "zh": "传闻：某厂商内测新能力" },
+      "summary": { "en": "A single social post with no official release note or docs to back it.", "zh": "单条社媒消息，尚无官方 Release Note 或文档佐证。" },
+      "pm": { "en": "Hold as unverified, keep out of the weekly body, wait for primary evidence.", "zh": "进「待核实」，不计入周报正文，等一手证据。" },
+      "limits": { "en": "Missing official changelog, docs, or reproducible demo.", "zh": "缺官方 changelog / 文档 / 可复现 Demo。" },
+      "pit": { "en": "Unverified", "zh": "待核实" }
+    }
+  ],
+  "bounds": [
+    { "k": { "en": "Can do", "zh": "能做什么" }, "v": { "en": "Structured outputs, tool use, multimodal input", "zh": "结构化输出、工具调用、多模态输入" } },
+    { "k": { "en": "Cannot do", "zh": "不能做什么" }, "v": { "en": "Recursive schema restricted; tool-call failures rise with long context", "zh": "递归 schema 受限；长上下文工具调用失败率上升" } },
+    { "k": { "en": "Cost", "zh": "成本" }, "v": { "en": "Recompute under the new billing labels; compare with Artificial Analysis", "zh": "按新计费标签重算，需对比 Artificial Analysis" } },
+    { "k": { "en": "Latency", "zh": "延迟" }, "v": { "en": "Output rate cap lowered; field test pending", "zh": "输出速率上限下调，待实测" } },
+    { "k": { "en": "Stability", "zh": "稳定性" }, "v": { "en": "Concurrency unchanged; community reports not yet validated", "zh": "并发限制未变；社区反馈未验证" } },
+    { "k": { "en": "Fit", "zh": "适用场景" }, "v": { "en": "Agent tool chains / structured outputs; not high-concurrency batch yet", "zh": "Agent 工具链 / 结构化输出，暂不用于高并发批量" } }
+  ]
+}

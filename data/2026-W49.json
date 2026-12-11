@@ -1,0 +1,46 @@
+{
+  "week": "2026-W49",
+  "sample": true,
+  "label": { "en": "Week 49 · Dec 01–07, 2026", "zh": "第 49 周 · 2026 年 12 月 1–7 日" },
+  "summary": {
+    "en": "Sample weekly digest. Domestic platform docs, critical community discussion, and an independent field test.",
+    "zh": "示例周报。国内平台文档、社区批判性讨论与独立实测各一条。"
+  },
+  "items": [
+    {
+      "id": "f1", "lane": 1, "tier": "T1", "source": "Doubao Open Platform", "date": "2026-12-01",
+      "url": "https://www.volcengine.com/docs/82379", "tags": ["Pricing", "China"],
+      "title": { "en": "Domestic platform docs update: context window and price", "zh": "国内平台文档更新：上下文窗口与价格" },
+      "summary": { "en": "Release notes clarify new billing labels and limits.", "zh": "Release Note 明确新计费标签与限制。" },
+      "pm": { "en": "Re-check cost model and API availability.", "zh": "核对成本模型与 API 可用性。" },
+      "limits": { "en": "Concurrency limits unchanged.", "zh": "并发限制未变。" },
+      "pit": { "en": "Docs write the limits", "zh": "文档才写限制" }
+    },
+    {
+      "id": "f2", "lane": 2, "tier": "T2", "source": "Hacker News", "date": "2026-12-02",
+      "url": "https://news.ycombinator.com/", "tags": ["Community"],
+      "title": { "en": "Critical discussion of a newly announced model", "zh": "对新模型的批判性讨论" },
+      "summary": { "en": "Hyped techniques get their weaknesses unpacked here.", "zh": "被吹爆的技术在这里被扒短板。" },
+      "pm": { "en": "Use to cross-check vendor claims.", "zh": "用来交叉验证厂商宣传。" },
+      "limits": { "en": "", "zh": "" },
+      "pit": { "en": "Marketing copy is not usable capability", "zh": "营销稿 ≠ 产品可用能力" }
+    },
+    {
+      "id": "f3", "lane": 3, "tier": "T2", "source": "Simon Willison", "date": "2026-12-03",
+      "url": "https://simonwillison.net/", "tags": ["Evaluation"],
+      "title": { "en": "Independent long-context and tool-use field test", "zh": "独立实测长上下文与工具调用" },
+      "summary": { "en": "Real business-scenario evaluation, not a standard benchmark.", "zh": "真实业务场景评测，非标准 benchmark。" },
+      "pm": { "en": "Adds stability to the capability boundary sheet.", "zh": "补充能力边界清单「稳定性」。" },
+      "limits": { "en": "", "zh": "" },
+      "pit": { "en": "", "zh": "" }
+    }
+  ],
+  "bounds": [
+    { "k": { "en": "Can do", "zh": "能做什么" }, "v": { "en": "Long-context document workflows", "zh": "长上下文文档工作流" } },
+    { "k": { "en": "Cannot do", "zh": "不能做什么" }, "v": { "en": "Reliable tool use beyond tested context lengths", "zh": "超出实测上下文长度后工具调用不可靠" } },
+    { "k": { "en": "Cost", "zh": "成本" }, "v": { "en": "New billing labels under review", "zh": "新计费标签核对中" } },
+    { "k": { "en": "Latency", "zh": "延迟" }, "v": { "en": "Baseline captured", "zh": "已记录基线" } },
+    { "k": { "en": "Stability", "zh": "稳定性" }, "v": { "en": "Independent test pending", "zh": "独立实测待补" } },
+    { "k": { "en": "Fit", "zh": "适用场景" }, "v": { "en": "Document assistants", "zh": "文档助手" } }
+  ]
+}

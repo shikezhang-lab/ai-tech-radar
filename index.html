@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Tech Radar — a weekly, evidence-graded intelligence board for AI product managers.">
+  <title>AI Tech Radar · Shike's AI Product Studio</title>
+  <link rel="icon" type="image/svg+xml" href="https://shikezhang-lab.github.io/portfolio/favicon.svg">
+  <link rel="stylesheet" href="assets/portfolio.css">
+  <link rel="stylesheet" href="assets/radar.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="https://shikezhang-lab.github.io/portfolio/">Shike's AI Product Studio</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">Menu</button>
+    <nav class="nav-links" id="main-navigation" aria-label="Primary navigation">
+      <div class="lang-switch nav-lang" role="group" aria-label="Language / 语言">
+        <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+      </div>
+      <a class="nav-link" href="#/radar" data-route="radar" aria-current="page">Radar</a>
+      <a class="nav-link" href="#/dig" data-route="dig">Deep Dive</a>
+      <a class="nav-link" href="#/bounds" data-route="bounds">Capability Bounds</a>
+      <a class="nav-link" href="#/notes" data-route="notes">My Highlights</a>
+      <a class="nav-social" href="https://www.linkedin.com/in/shikezhang/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.28 2.36 4.28 5.43v6.31zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page is-active" id="page-radar">
+      <section class="section hero">
+        <div class="container">
+          <p class="hero-kicker">AI Native PM · Weekly Intelligence</p>
+          <h1 class="title-single-line">AI Tech Radar</h1>
+          <p class="lead">A weekly, evidence-graded board for AI product decisions: primary sources first, limits before marketing, highlights you keep.</p>
+          <div class="week-bar">
+            <div class="week-switch" role="group" aria-label="Week">
+              <button type="button" id="week-prev" aria-label="Previous week">←</button>
+              <span class="week-label" id="week-label">2026-W50</span>
+              <button type="button" id="week-next" aria-label="Next week">→</button>
+            </div>
+            <span class="sample-note" id="sample-note">Sample data · no live sources connected</span>
+            <span class="sample-note">Weekly cadence · No push</span>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <p class="eyebrow">Weekly overview</p>
+          <div class="traction-grid" id="stats"></div>
+          <p class="lead" id="week-summary" style="font-size:1.02rem;margin-top:18px"></p>
+          <div class="filter-bar" id="filters"></div>
+          <div class="radar-layout">
+            <div id="lanes"></div>
+            <aside class="radar-rail" id="rail"></aside>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="page-dig">
+      <section class="section">
+        <div class="container">
+          <p class="eyebrow">Workflow · only when a candidate emerges</p>
+          <h1 class="card-title">Deep Dive Queue</h1>
+          <p class="lead">Five steps, in order. Do not skip to the paper before the release note, the demo, and the field reports.</p>
+          <div class="flow step-5" id="dig-flow"></div>
+          <div id="dig-list" style="margin-top:32px"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="page-bounds">
+      <section class="section">
+        <div class="container">
+          <p class="eyebrow">Accumulated knowledge</p>
+          <h1 class="card-title">Capability Boundary Sheet</h1>
+          <p class="lead">One record per model or technique. Maintain it once instead of re-running the same research every week.</p>
+          <div class="table-scroll" style="margin-top:28px"><table class="bounds-table" id="bounds-table"></table></div>
+          <div class="callout" style="margin-top:26px"><strong>Pitfall rules</strong><div id="pitfall-rules" style="margin-top:10px"></div></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="page-notes">
+      <section class="section">
+        <div class="container">
+          <p class="eyebrow">Personal layer</p>
+          <h1 class="card-title">My Highlights</h1>
+          <p class="lead">Select any sentence on the radar to highlight it. Highlights and notes stay in this browser and are never uploaded.</p>
+          <div id="notes-list" style="margin-top:28px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-row"><strong>Shike's AI Product Studio</strong><span>Evidence · Product judgment · Accumulated knowledge</span><a href="https://shikezhang-lab.github.io/portfolio/">Portfolio ↗</a></div>
+    <div class="footer-row" style="justify-content:flex-end;margin-top:10px"><span style="font-size:.8rem">Weekly cadence · No push notifications · Sample dataset</span></div>
+  </footer>
+
+  <div class="hlbar" id="hlbar"><span id="hlbar-label">Selected text</span><button class="button small" type="button" id="do-hl">Highlight the key point</button></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const I18N = {
+    'Skip to content': '跳到主要内容', 'Menu': '菜单', 'Radar': '情报雷达', 'Deep Dive': '深度调研',
+    'Capability Bounds': '能力边界清单', 'My Highlights': '我的划线', 'AI Native PM · Weekly Intelligence': 'AI Native PM · 每周情报',
+    'AI Tech Radar': 'AI Tech Radar',
+    'A weekly, evidence-graded board for AI product decisions: primary sources first, limits before marketing, highlights you keep.':
+      '面向 AI 产品决策的每周证据分级看板：一手信源优先，限制先于营销稿，重点划线可沉淀。',
+    'Sample data · no live sources connected': '示例数据 · 未接入真实信源',
+    'Weekly cadence · No push': '按周更新 · 无推送', 'Previous week': '上一周', 'Next week': '下一周',
+    'Weekly overview': '本周概览', 'Total items': '本周条目', 'T1 primary': 'T1 一手', 'T2 secondary': 'T2 二手',
+    'Unverified': '待核实', 'Highlights': '我的划线', 'Starred items': '标重点', 'Sample weekly digest': '示例周报',
+    'Search title / source / tag…': '检索标题 / 信源 / 标签…', 'Pitfalls only': '只看坑点',
+    'Filters combine; tiers and lanes are multi-select': '筛选可叠加；等级与信源区为多选',
+    'Official primary': '官方一手', 'Frontline community': '一线社区', 'Evaluation & benchmarks': '评测与基准',
+    'Papers': '论文渠道', 'Newsletters & media': '简报与媒体',
+    'Changelog / docs / release notes / forums / early access': 'changelog / 文档 / Release Note / 官方论坛 / 内测',
+    'Hugging Face / X lists / HN · Reddit / Trending · Awesome': 'Hugging Face / X 列表 / HN · Reddit / Trending · Awesome',
+    'Arena / benchmarks / independent field tests': 'Arena / 基准集 / 独立实测',
+    'arXiv / Papers With Code / Semantic Scholar (on demand)': 'arXiv / Papers With Code / Semantic Scholar（按需）',
+    'The Batch / AI Breakfast / Chinese tech media': 'The Batch / AI Breakfast / 中文科技媒体',
+    'PM impact': 'PM 影响', 'Limits / pitfalls': '限制 / 坑点', 'Primary source': '原文溯源',
+    'Star': '标重点', 'Starred': '已标重点', 'Queue': '送入深挖队列', 'Queued': '已入队',
+    'Note': '批注', 'Write your judgment / note…': '写下你的判断 / 备注…',
+    'No items match the current filters': '没有符合筛选条件的条目',
+    'Workflow · only when a candidate emerges': '工作流 · 只在遇到候选新技术时',
+    'Deep Dive Queue': '深度调研队列',
+    'Five steps, in order. Do not skip to the paper before the release note, the demo, and the field reports.':
+      '五步按顺序推进。看过 Release Note、Demo 与社区实测之前，不要直接跳到论文。',
+    'Official release note / docs': '官方 Release Note / 文档', 'Confirm capability and limits': '确认能力 & 限制',
+    'Hands-on demo': '找 Demo 亲手测', 'HF Space / official playground': 'HF Space / 官方 Playground',
+    'Community field reports': '社区实测反馈', 'Pitfalls and failure cases': '坑点、失败案例',
+    'Third-party evaluation': '第三方评测', 'Cross-check and spot the hype': '交叉验证，分辨营销夸大',
+    'Paper abstract + limitations': '论文 abstract + limitation', 'On demand, for principle boundaries': '按需，理解原理边界',
+    'Queue is empty — send an item from the radar.': '队列为空 —— 从情报雷达里送入条目。',
+    'Accumulated knowledge': '沉淀区', 'Capability Boundary Sheet': '能力边界清单',
+    'One record per model or technique. Maintain it once instead of re-running the same research every week.':
+      '每个模型 / 技术只维护一份，避免每周重复调研。',
+    'Dimension': '维度', 'Current note': '当前记录', 'Pitfall rules': '避坑提醒',
+    'Marketing copy is not product-ready capability': '营销稿 ≠ 产品可用能力，隐性限制才是成败关键',
+    'Benchmarks are reference only': 'Benchmark 分数只能参考，务必在业务 prompt 下实测',
+    'Research prototype vs shippable API': '区分研究原型 vs 可商用 API',
+    'Capability is not cost': '区分技术能力与成本：太贵、太慢就没法落地',
+    'Personal layer': '个人沉淀',
+    'Select any sentence on the radar to highlight it. Highlights and notes stay in this browser and are never uploaded.':
+      '在情报雷达里选中任意句子即可划线；划线与批注只存在本机浏览器，不上传。',
+    'No highlights yet. Go to the radar and select text in a card.': '还没有划线。回到情报雷达，选中卡片里的文字。',
+    'Selected text': '选中文本', 'Highlight the key point': '划线记录重点', 'Highlight in card text only': '请在卡片正文中选中文字',
+    'Fixed workflow': '固定工作流', 'Weekly lightweight radar + event deep dive + hands-on validation':
+      '每周固定轻量雷达 + 重点事件深度调研 + 动手验证',
+    'Daily radar · 30 min/week': '日常雷达 · 30 分钟/周', 'Changelog + newsletters + HF trending': 'changelog + AI 简报 + HF trending',
+    'Deep dive': '深度调研', 'Only for candidate technologies': '只在遇到候选新技术时',
+    'Accumulate bounds': '沉淀能力边界清单', 'Can/cannot, cost, latency, stability, fit': '能/不能、成本、延迟、稳定性、场景',
+    'Five-step method': '深挖五步法', 'Weekly report · 6 sections': '周报固定 6 段',
+    'Conclusion / T1 / T2 / PM impact / Unverified / My highlights': '本周结论 / T1 / T2 / PM 影响 / 待核实 / 我的划线',
+    'Evidence · Product judgment · Accumulated knowledge': '证据 · 产品判断 · 个人沉淀',
+    'Weekly cadence · No push notifications · Sample dataset': '按周更新 · 无推送 · 示例数据',
+    'Portfolio ↗': '作品集 ↗', 'Shike\'s AI Product Studio': 'Shike\'s AI Product Studio',
+    'Data unavailable — open this site over HTTP (fetch of data/*.json was blocked).':
+      '数据不可用 —— 请用 HTTP 方式打开本站（data/*.json 读取被拦截）。',
+    'items': '条'
+  };
+
+  // Every page load starts in English; visitors switch languages explicitly (same rule as the portfolio).
+  let siteLang = 'en';
+  const langButtons = document.querySelectorAll('[data-lang-btn]');
+  const tr = (s) => siteLang === 'zh' ? (I18N[s] || s) : s;
+  const tx = (o) => !o ? '' : (typeof o === 'string' ? o : (o[siteLang] || o.en || ''));
+
+  function translateText(target) {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const parent = node.parentElement;
+      if (!parent || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') continue;
+      const raw = node.nodeValue, key = raw.trim();
+      if (!key) continue;
+      if (target === 'zh') {
+        const zh = I18N[key];
+        if (zh && !node._siteEn) { node._siteEn = raw; node.nodeValue = raw.replace(key, zh); }
+      } else if (node._siteEn) { node.nodeValue = node._siteEn; node._siteEn = null; }
+    }
+  }
+
+  const LANES = [
+    { n: 'L1', t: 'Official primary', s: 'Changelog / docs / release notes / forums / early access' },
+    { n: 'L2', t: 'Frontline community', s: 'Hugging Face / X lists / HN · Reddit / Trending · Awesome' },
+    { n: 'L3', t: 'Evaluation & benchmarks', s: 'Arena / benchmarks / independent field tests' },
+    { n: 'L4', t: 'Papers', s: 'arXiv / Papers With Code / Semantic Scholar (on demand)' },
+    { n: 'L5', t: 'Newsletters & media', s: 'The Batch / AI Breakfast / Chinese tech media' }
+  ];
+  const STEPS = [
+    ['Official release note / docs', 'Confirm capability and limits'],
+    ['Hands-on demo', 'HF Space / official playground'],
+    ['Community field reports', 'Pitfalls and failure cases'],
+    ['Third-party evaluation', 'Cross-check and spot the hype'],
+    ['Paper abstract + limitations', 'On demand, for principle boundaries']
+  ];
+  const WORKFLOW = [
+    ['Daily radar · 30 min/week', 'Changelog + newsletters + HF trending'],
+    ['Deep dive', 'Only for candidate technologies'],
+    ['Accumulate bounds', 'Can/cannot, cost, latency, stability, fit']
+  ];
+  const PITFALL_RULES = [
+    'Marketing copy is not product-ready capability', 'Benchmarks are reference only',
+    'Research prototype vs shippable API', 'Capability is not cost'
+  ];
+
+  const K = 'ai-tech-radar-board-v1';
+  let state = JSON.parse(localStorage.getItem(K) || '{}');
+  const save = () => localStorage.setItem(K, JSON.stringify(state));
+  const rec = (id) => state[id] || (state[id] = { star: false, dig: false, note: '', marks: [] });
+
+  let manifest = null, weeks = [], wi = 0, weekData = null;
+  const f = { tier: new Set(), lane: new Set(), pit: false, q: '' };
+  let route = 'radar';
+
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tierClass = (t) => t === 'T1' ? 't1' : t === 'T2' ? 't2' : 'unverified';
+  const tierLabel = (t) => siteLang === 'zh' ? ({ 'T1': 'T1 一手', 'T2': 'T2 二手', 'Unverified': '待核实' }[t] || t) : t;
+  const allItems = () => (weekData && weekData.items) ? weekData.items : [];
+
+  function filtered() {
+    return allItems().filter(x => {
+      const hay = [tx(x.title), tx(x.summary), tx(x.pm), x.source, (x.tags || []).join(' ')].join(' ').toLowerCase();
+      return (!f.q || hay.includes(f.q.toLowerCase()))
+        && (!f.tier.size || f.tier.has(x.tier))
+        && (!f.lane.size || f.lane.has(String(x.lane)))
+        && (!f.pit || !!(x.pit && tx(x.pit)));
+    });
+  }
+
+  function cardHTML(x) {
+    const r = rec(x.id), pit = tx(x.pit);
+    return `<article class="intel-card ${r.star ? 'is-star' : ''}" data-card="${esc(x.id)}">
+      <div class="intel-meta"><span class="tier-badge ${tierClass(x.tier)}">${esc(tierLabel(x.tier))}</span>
+        <span class="intel-source">${esc(x.source)}</span><span class="intel-date">${esc(x.date)}</span></div>
+      <h3 class="intel-title">${esc(tx(x.title))}</h3>
+      <p class="intel-summary">${esc(tx(x.summary))}</p>
+      <div class="intel-pm"><strong>${esc(tr('PM impact'))}：</strong>${esc(tx(x.pm))}</div>
+      ${tx(x.limits) ? `<p class="intel-limit"><strong>${esc(tr('Limits / pitfalls'))}：</strong>${esc(tx(x.limits))}</p>` : ''}
+      <div class="intel-tags">${(x.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}${pit ? `<span class="tag strong">${esc(pit)}</span>` : ''}</div>
+      <div class="intel-actions">
+        <button class="button small ${r.star ? 'is-on' : ''}" type="button" data-act="star" data-id="${esc(x.id)}">${r.star ? '★ ' + esc(tr('Starred')) : '☆ ' + esc(tr('Star'))}</button>
+        <button class="button small ${r.dig ? 'is-on' : ''}" type="button" data-act="dig" data-id="${esc(x.id)}">${r.dig ? esc(tr('Queued')) : esc(tr('Queue'))}</button>
+        <button class="button small" type="button" data-act="note" data-id="${esc(x.id)}">${esc(tr('Note'))}</button>
+        <a class="intel-source-link" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(tr('Primary source'))} ↗</a>
+      </div>
+      <textarea class="note-input ${r.noteOpen ? '' : 'hidden'}" data-note="${esc(x.id)}" placeholder="${esc(tr('Write your judgment / note…'))}">${esc(r.note || '')}</textarea>
+    </article>`;
+  }
+
+  function renderStats() {
+    const a = allItems(), marks = Object.values(state).reduce((s, r) => s + (r.marks || []).length, 0);
+    const cells = [
+      ['Total items', a.length], ['T1 primary', a.filter(x => x.tier === 'T1').length],
+      ['T2 secondary', a.filter(x => x.tier === 'T2').length],
+      ['Unverified', a.filter(x => x.tier === 'Unverified').length],
+      ['Highlights', marks], ['Starred items', Object.values(state).filter(r => r.star).length]
+    ];
+    document.getElementById('stats').innerHTML = cells.map(([k, v]) =>
+      `<div class="kpi-card"><div class="kpi-num accent">${v}</div><div class="kpi-label">${esc(tr(k))}</div></div>`).join('');
+    document.getElementById('week-summary').textContent = tx(weekData && weekData.summary);
+  }
+
+  function renderFilters() {
+    const chips = ['T1', 'T2', 'Unverified'].map(t =>
+      `<button class="filter-chip" type="button" data-ft="${t}" aria-pressed="${f.tier.has(t)}">${esc(tierLabel(t))}</button>`).join('')
+      + LANES.map((l, i) => `<button class="filter-chip" type="button" data-fl="${i + 1}" aria-pressed="${f.lane.has(String(i + 1))}">${l.n} ${esc(tr(l.t))}</button>`).join('')
+      + `<button class="filter-chip" type="button" data-fp="1" aria-pressed="${f.pit}">${esc(tr('Pitfalls only'))}</button>`
+      + `<input class="search-input" id="q" type="search" value="${esc(f.q)}" placeholder="${esc(tr('Search title / source / tag…'))}">`
+      + `<span class="filter-note">${esc(tr('Filters combine; tiers and lanes are multi-select'))}</span>`;
+    document.getElementById('filters').innerHTML = chips;
+  }
+
+  function renderLanes() {
+    const list = filtered();
+    const html = LANES.map((l, i) => {
+      const xs = list.filter(x => x.lane === i + 1);
+      if (!xs.length) return '';
+      return `<section class="lane"><div class="lane-head"><span class="lane-id">${l.n}</span>
+        <span class="lane-name">${esc(tr(l.t))}</span><span class="lane-sub">${esc(tr(l.s))}</span>
+        <span class="lane-count">${xs.length} ${esc(tr('items'))}</span></div>
+        <div class="intel-list">${xs.map(cardHTML).join('')}</div></section>`;
+    }).join('');
+    document.getElementById('lanes').innerHTML = html || `<div class="empty-state">${esc(tr('No items match the current filters'))}</div>`;
+  }
+
+  function renderRail() {
+    document.getElementById('rail').innerHTML = `
+      <div class="rail-card"><h3>${esc(tr('Fixed workflow'))}</h3><p>${esc(tr('Weekly lightweight radar + event deep dive + hands-on validation'))}</p>
+        ${WORKFLOW.map((w, i) => `<div class="rail-step"><span class="rail-num">${i + 1}</span><div><b>${esc(tr(w[0]))}</b><span>${esc(tr(w[1]))}</span></div></div>`).join('')}</div>
+      <div class="rail-card"><h3>${esc(tr('Five-step method'))}</h3>
+        ${STEPS.map((s, i) => `<div class="rail-step"><span class="rail-num">${i + 1}</span><div><b>${esc(tr(s[0]))}</b><span>${esc(tr(s[1]))}</span></div></div>`).join('')}</div>
+      <div class="rail-card"><h3>${esc(tr('Weekly report · 6 sections'))}</h3><p>${esc(tr('Conclusion / T1 / T2 / PM impact / Unverified / My highlights'))}</p></div>`;
+  }
+
+  function renderDig() {
+    document.getElementById('dig-flow').innerHTML = STEPS.map((s, i) =>
+      `<div class="flow-node"><span>0${i + 1}</span><p><strong>${esc(tr(s[0]))}</strong><br>${esc(tr(s[1]))}</p></div>`).join('');
+    const ids = Object.keys(state).filter(id => state[id].dig);
+    const xs = allItems().filter(x => ids.includes(x.id));
+    document.getElementById('dig-list').innerHTML = xs.length
+      ? `<div class="intel-list">${xs.map(cardHTML).join('')}</div>`
+      : `<div class="empty-state">${esc(tr('Queue is empty — send an item from the radar.'))}</div>`;
+  }
+
+  function renderBounds() {
+    const rows = (weekData && weekData.bounds) || [];
+    document.getElementById('bounds-table').innerHTML =
+      `<thead><tr><th>${esc(tr('Dimension'))}</th><th>${esc(tr('Current note'))}</th></tr></thead><tbody>`
+      + rows.map(b => `<tr><th>${esc(tx(b.k))}</th><td>${esc(tx(b.v))}</td></tr>`).join('') + '</tbody>';
+    document.getElementById('pitfall-rules').innerHTML = PITFALL_RULES.map(p => `<div class="warn-item">${esc(tr(p))}</div>`).join('');
+  }
+
+  function renderNotes() {
+    const rows = [];
+    Object.entries(state).forEach(([id, r]) => (r.marks || []).forEach(m => {
+      const item = allItems().find(x => x.id === id);
+      rows.push(`<div class="notes-item"><div class="intel-meta"><span class="intel-source">${esc(item ? item.source : id)}</span>
+        <span class="intel-date">${esc(m.lang === 'zh' ? '中文' : 'EN')}</span></div>
+        <p class="intel-summary"><mark class="hl">${esc(m.text)}</mark></p>
+        ${m.note ? `<div class="intel-pm"><strong>${esc(tr('Note'))}：</strong>${esc(m.note)}</div>` : ''}
+        ${item ? `<p class="lane-sub">${esc(tx(item.title))}</p>` : ''}</div>`);
+    }));
+    document.getElementById('notes-list').innerHTML = rows.join('') ||
+      `<div class="empty-state">${esc(tr('No highlights yet. Go to the radar and select text in a card.'))}</div>`;
+  }
+
+  function applyMarks() {
+    document.querySelectorAll('[data-card]').forEach(el => {
+      const r = state[el.dataset.card];
+      if (!r || !r.marks) return;
+      const zone = el.querySelector('.intel-summary') || el;
+      r.marks.filter(m => m.lang === siteLang).forEach(m => {
+        if (zone.innerHTML.includes(m.text)) return;
+        const walker = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = walker.nextNode())) {
+          const i = n.nodeValue.indexOf(m.text);
+          if (i < 0) continue;
+          const range = document.createRange();
+          range.setStart(n, i); range.setEnd(n, i + m.text.length);
+          const mk = document.createElement('mark'); mk.className = 'hl'; mk.title = m.note || '';
+          try { range.surroundContents(mk); } catch (e) { /* cross-node selection: skip */ }
+          break;
+        }
+      });
+    });
+  }
+
+  function render() {
+    if (!weekData) return;
+    document.getElementById('week-label').textContent = weekData.week;
+    document.getElementById('week-prev').disabled = wi >= weeks.length - 1;
+    document.getElementById('week-next').disabled = wi <= 0;
+    renderStats(); renderFilters(); renderLanes(); renderRail(); renderDig(); renderBounds(); renderNotes(); applyMarks();
+  }
+
+  function setRoute(name) {
+    if (!['radar', 'dig', 'bounds', 'notes'].includes(name)) name = 'radar';
+    route = name;
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('is-active', p.id === 'page-' + name));
+    document.querySelectorAll('[data-route]').forEach(a => {
+      if (a.dataset.route === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  function setSiteLang(lang) {
+    siteLang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    langButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.langBtn === lang)));
+    translateText(lang);
+    render();
+  }
+
+  langButtons.forEach(b => b.addEventListener('click', () => { if (b.dataset.langBtn !== siteLang) setSiteLang(b.dataset.langBtn); }));
+
+  const menuToggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('main-navigation');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = menu.classList.toggle('is-open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.addEventListener('click', e => {
+    const t = e.target;
+    if (t.dataset.ft !== undefined) { f.tier.has(t.dataset.ft) ? f.tier.delete(t.dataset.ft) : f.tier.add(t.dataset.ft); renderFilters(); renderLanes(); applyMarks(); return; }
+    if (t.dataset.fl !== undefined) { f.lane.has(t.dataset.fl) ? f.lane.delete(t.dataset.fl) : f.lane.add(t.dataset.fl); renderFilters(); renderLanes(); applyMarks(); return; }
+    if (t.dataset.fp) { f.pit = !f.pit; renderFilters(); renderLanes(); applyMarks(); return; }
+    if (t.dataset.act) {
+      const r = rec(t.dataset.id), act = t.dataset.act;
+      if (act === 'star') r.star = !r.star;
+      if (act === 'dig') r.dig = !r.dig;
+      if (act === 'note') { r.noteOpen = !r.noteOpen; save(); render(); return; }
+      save(); render(); return;
+    }
+    if (t.closest('[data-route]')) menu.classList.remove('is-open');
+  });
+
+  document.addEventListener('input', e => {
+    if (e.target.id === 'q') { f.q = e.target.value; renderLanes(); applyMarks(); return; }
+    if (e.target.dataset.note) { rec(e.target.dataset.note).note = e.target.value; save(); }
+  });
+
+  document.getElementById('week-prev').addEventListener('click', () => { if (wi < weeks.length - 1) loadWeek(wi + 1); });
+  document.getElementById('week-next').addEventListener('click', () => { if (wi > 0) loadWeek(wi - 1); });
+
+  window.addEventListener('hashchange', () => setRoute((location.hash.match(/^#\/(\w+)/) || [])[1] || 'radar'));
+
+  document.addEventListener('selectionchange', () => {
+    const s = window.getSelection();
+    document.getElementById('hlbar').classList.toggle('is-on', !s.isCollapsed && s.toString().trim().length > 1);
+  });
+
+  document.getElementById('do-hl').addEventListener('click', () => {
+    const s = window.getSelection();
+    if (s.isCollapsed) return;
+    const range = s.getRangeAt(0), text = s.toString().trim().slice(0, 300);
+    const node = range.commonAncestorContainer;
+    const el = (node.nodeType === 3 ? node.parentElement : node).closest('[data-card]');
+    if (!el) { alert(tr('Highlight in card text only')); return; }
+    const r = rec(el.dataset.card);
+    if (!r.marks.some(m => m.text === text && m.lang === siteLang)) r.marks.push({ text, lang: siteLang, note: '' });
+    save(); s.removeAllRanges(); document.getElementById('hlbar').classList.remove('is-on'); render();
+  });
+
+  async function loadWeek(index) {
+    wi = index;
+    try {
+      const res = await fetch('data/' + weeks[wi] + '.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      weekData = await res.json();
+      render();
+    } catch (err) {
+      document.getElementById('lanes').innerHTML = `<div class="empty-state">${esc(tr('Data unavailable — open this site over HTTP (fetch of data/*.json was blocked).'))}</div>`;
+    }
+  }
+
+  (async function init() {
+    setRoute((location.hash.match(/^#\/(\w+)/) || [])[1] || 'radar');
+    try {
+      const res = await fetch('data/manifest.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      manifest = await res.json();
+      weeks = manifest.weeks || [];
+      if (!weeks.length) throw new Error('empty manifest');
+      await loadWeek(0);
+    } catch (err) {
+      document.getElementById('lanes').innerHTML = `<div class="empty-state">${esc(tr('Data unavailable — open this site over HTTP (fetch of data/*.json was blocked).'))}</div>`;
+    }
+  })();
+})();
+</script>
+</body>
+</html>
